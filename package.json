@@ -1,21 +1,265 @@
 {
   "name": "codex-workspace-filter",
-  "displayName": "Codex Workspace Filter",
-  "description": "Automatically patches the OpenAI Codex VS Code extension to filter thread lists by the current VS Code workspace folders.",
-  "version": "0.0.10",
-  "publisher": "xsjk",
+  "displayName": "Codex Project Chats",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "fading723",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/xsjk/codex-workspace-filter.git"
+    "url": "https://github.com/fading723/codex-workspace-filter.git"
   },
   "engines": {
-    "vscode": "^1.96.2"
+    "vscode": "^1.110.0"
   },
-  "categories": ["Other"],
-  "activationEvents": ["onStartupFinished"],
+  "categories": [
+    "Other"
+  ],
   "main": "./extension.js",
-  "extensionKind": ["workspace"],
-  "extensionDependencies": ["openai.chatgpt"],
-  "files": ["extension.js", "README.md", "LICENSE"]
+  "extensionKind": [
+    "workspace"
+  ],
+  "extensionDependencies": [
+    "openai.chatgpt"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "l10n": "./l10n",
+  "contributes": {
+    "views": {
+      "codexViewContainer": [
+        {
+          "id": "codexProjects.folders",
+          "name": "%view%",
+          "contextualTitle": "%category%",
+          "icon": "resources/folders.svg",
+          "when": "chatgpt.doesNotSupportSecondarySidebar"
+        }
+      ],
+      "codexSecondaryViewContainer": [
+        {
+          "id": "codexProjects.secondaryFolders",
+          "name": "%view%",
+          "contextualTitle": "%category%",
+          "icon": "resources/folders.svg",
+          "when": "!chatgpt.doesNotSupportSecondarySidebar"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "codexProjects.folders",
+        "contents": "%empty%"
+      },
+      {
+        "view": "codexProjects.secondaryFolders",
+        "contents": "%empty%"
+      }
+    ],
+    "commands": [
+      {
+        "command": "codexProjects.refresh",
+        "title": "%refresh%",
+        "category": "%category%",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "codexProjects.search",
+        "title": "%search%",
+        "category": "%category%",
+        "icon": "$(search)"
+      },
+      {
+        "command": "codexProjects.currentOnly",
+        "title": "%currentOnly%",
+        "category": "%category%",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "codexProjects.all",
+        "title": "%all%",
+        "category": "%category%",
+        "icon": "$(filter-filled)"
+      },
+      {
+        "command": "codexProjects.pin",
+        "title": "%pin%",
+        "category": "%category%",
+        "icon": "$(pin)"
+      },
+      {
+        "command": "codexProjects.unpin",
+        "title": "%unpin%",
+        "category": "%category%",
+        "icon": "$(pinned)"
+      },
+      {
+        "command": "codexProjects.up",
+        "title": "%up%",
+        "category": "%category%",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "codexProjects.down",
+        "title": "%down%",
+        "category": "%category%",
+        "icon": "$(arrow-down)"
+      },
+      {
+        "command": "codexProjects.openThread",
+        "title": "%openThread%",
+        "category": "%category%",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "codexProjects.openSidebar",
+        "title": "%openSidebar%",
+        "category": "%category%",
+        "icon": "$(layout-sidebar-right)"
+      },
+      {
+        "command": "codexProjects.openEditor",
+        "title": "%openEditor%",
+        "category": "%category%",
+        "icon": "$(go-to-file)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "codexProjects.search",
+          "when": "view =~ /^codexProjects\\.(folders|secondaryFolders)$/",
+          "group": "navigation@1"
+        },
+        {
+          "command": "codexProjects.currentOnly",
+          "when": "view =~ /^codexProjects\\.(folders|secondaryFolders)$/ && !codexProjects.currentOnly && workspaceFolderCount > 0",
+          "group": "navigation@2"
+        },
+        {
+          "command": "codexProjects.all",
+          "when": "view =~ /^codexProjects\\.(folders|secondaryFolders)$/ && codexProjects.currentOnly",
+          "group": "navigation@3"
+        },
+        {
+          "command": "codexProjects.refresh",
+          "when": "view =~ /^codexProjects\\.(folders|secondaryFolders)$/",
+          "group": "navigation@4"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "codexProjects.pin",
+          "when": "view =~ /^codexProjects\\.(folders|secondaryFolders)$/ && viewItem =~ /^(folder|thread)$/",
+          "group": "inline"
+        },
+        {
+          "command": "codexProjects.unpin",
+          "when": "view =~ /^codexProjects\\.(folders|secondaryFolders)$/ && viewItem =~ /^pinned(Folder|Thread)$/",
+          "group": "inline"
+        },
+        {
+          "command": "codexProjects.up",
+          "when": "view =~ /^codexProjects\\.(folders|secondaryFolders)$/ && viewItem =~ /^pinned(Folder|Thread)$/",
+          "group": "1_sort@1"
+        },
+        {
+          "command": "codexProjects.down",
+          "when": "view =~ /^codexProjects\\.(folders|secondaryFolders)$/ && viewItem =~ /^pinned(Folder|Thread)$/",
+          "group": "1_sort@2"
+        },
+        {
+          "command": "codexProjects.openSidebar",
+          "when": "view =~ /^codexProjects\\.(folders|secondaryFolders)$/ && viewItem =~ /^(thread|pinnedThread)$/ && config.codexProjects.openLocation != sidebar",
+          "group": "2_open"
+        },
+        {
+          "command": "codexProjects.pin",
+          "when": "view =~ /^codexProjects\\.(folders|secondaryFolders)$/ && viewItem =~ /^(folder|thread)$/",
+          "group": "0_pin"
+        },
+        {
+          "command": "codexProjects.unpin",
+          "when": "view =~ /^codexProjects\\.(folders|secondaryFolders)$/ && viewItem =~ /^pinned(Folder|Thread)$/",
+          "group": "0_pin"
+        },
+        {
+          "command": "codexProjects.openEditor",
+          "when": "view =~ /^codexProjects\\.(folders|secondaryFolders)$/ && viewItem =~ /^(thread|pinnedThread)$/ && config.codexProjects.openLocation == sidebar",
+          "group": "2_open"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "codexProjects.pin",
+          "when": "false"
+        },
+        {
+          "command": "codexProjects.unpin",
+          "when": "false"
+        },
+        {
+          "command": "codexProjects.up",
+          "when": "false"
+        },
+        {
+          "command": "codexProjects.down",
+          "when": "false"
+        },
+        {
+          "command": "codexProjects.openThread",
+          "when": "false"
+        },
+        {
+          "command": "codexProjects.openSidebar",
+          "when": "false"
+        },
+        {
+          "command": "codexProjects.openEditor",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "%category%",
+      "properties": {
+        "codexProjects.databasePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "restricted": true,
+          "description": "%db%"
+        },
+        "codexProjects.openLocation": {
+          "type": "string",
+          "enum": [
+            "editor",
+            "sidebar"
+          ],
+          "default": "editor",
+          "scope": "machine",
+          "description": "%openLocation%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:smoke": "node test/smoke/run.js"
+  },
+  "files": [
+    "extension.js",
+    "lib/*.js",
+    "resources/folders.svg",
+    "package.nls*.json",
+    "l10n/*.json",
+    "README.md",
+    "LICENSE"
+  ]
 }

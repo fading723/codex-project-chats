@@ -1,0 +1,19 @@
+{
+  "description": "Browse Codex conversations by project, pin folders and chats, and open them in Codex.",
+  "view": "Project Chats",
+  "category": "Codex Projects",
+  "refresh": "Refresh",
+  "search": "Search Project Chats",
+  "currentOnly": "Show Only Current Workspace",
+  "all": "Show All Folders",
+  "pin": "Pin",
+  "unpin": "Unpin",
+  "up": "Move Up",
+  "down": "Move Down",
+  "openThread": "Open in Codex",
+  "openEditor": "Open in Codex Editor",
+  "openLocation": "Where to open a chat on click. The sidebar uses the Codex deep link and may prompt for confirmation.",
+  "openSidebar": "Open in Codex Sidebar",
+  "db": "Absolute path to a Codex state database. Leave empty to use state_5.sqlite in CODEX_SQLITE_HOME, CODEX_HOME or ~/.codex.",
+  "empty": "No chats yet. Start a conversation in Codex and refresh this view."
+}
