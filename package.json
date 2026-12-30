@@ -2,12 +2,12 @@
   "name": "codex-workspace-filter",
   "displayName": "Codex Project Chats",
   "description": "%description%",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "publisher": "fading723",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/fading723/codex-workspace-filter.git"
+    "url": "https://github.com/fading723/codex-project-chats.git"
   },
   "engines": {
     "vscode": "^1.110.0"
@@ -251,7 +251,8 @@
   },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "test:smoke": "node test/smoke/run.js"
+    "test:smoke": "node test/smoke/run.js",
+    "package": "npm exec --yes --ignore-scripts --package=@vscode/vsce@4.1.1 -- vsce package --no-dependencies --githubBranch main --out codex-project-chats-1.0.0.vsix"
   },
   "files": [
     "extension.js",
@@ -260,6 +261,18 @@
     "package.nls*.json",
     "l10n/*.json",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "resources/icon.png",
+    "docs/project-chats-*.png",
+    "README.en.md"
+  ],
+  "homepage": "https://github.com/fading723/codex-project-chats#readme",
+  "icon": "resources/icon.png",
+  "keywords": [
+    "codex",
+    "projects",
+    "chat history",
+    "workspace",
+    "pin"
   ]
 }

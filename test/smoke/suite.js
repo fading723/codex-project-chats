@@ -56,6 +56,13 @@ async function run() {
     await execute("codexProjects.openThread", threadId);
     await eventually(() => editor.opened, "Codex editor did not receive the conversation");
     assert.equal(editor.opened, `openai-codex://route/local/${threadId}`);
+    // This global setting is scoped to the temporary VS Code profile created by run.js.
+    await vscode.workspace.getConfiguration("codexProjects")
+        .update("openLocation", "sidebar", vscode.ConfigurationTarget.Global);
+    await execute("codexProjects.openThread", older.id);
+    await eventually(() => editor.sidebarRoute === "/local/" + older.id,
+        "The sidebar did not receive the selected chat");
+    assert.equal(editor.opened, `openai-codex://route/local/${threadId}`);
     fs.writeFileSync(path.join(temp, "passed"), "ok");
 }
 

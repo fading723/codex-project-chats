@@ -1,57 +1,73 @@
 # Codex Project Chats · 项目会话
 
-在 VS Code 的 Codex 侧栏里，同时浏览多个项目的聊天记录。上方的官方聊天面板和“最近聊天”保持原样，下方的“项目会话”可以独立折叠或拖动调节高度。
+简体中文 · [English](README.en.md) · [下载 v1.0.0 安装包](https://github.com/fading723/codex-project-chats/releases/download/v1.0.0/codex-project-chats-1.0.0.vsix)
 
-```text
-项目会话                              搜索   筛选   刷新
-  ▸ 设计系统          置顶 · 8
-  ▾ 论文              当前 · 3
-      实验结果核对    置顶
-      修改摘要
-      整理参考文献
-  ▸ 个人网站          5
-```
+在 VS Code 的 Codex 侧栏中，按文件夹浏览多个项目的聊天记录。把常用项目置顶，展开文件夹就能继续上次的会话。**项目会话**与官方聊天面板上下排列，原有的“最近聊天”菜单保持可用。
 
-示意图中的置顶状态在 VS Code 内用图钉表示。此项目是 [xsjk/codex-workspace-filter](https://github.com/xsjk/codex-workspace-filter) 的独立 fork，扩展 ID 为 `fading723.codex-workspace-filter`。本版通过 VS Code 原生树视图实现，不会改写官方扩展。
+<img src="docs/project-chats-zh.png" width="520" alt="项目会话示意图，设计系统文件夹与文档站下的检查失效链接会话已置顶">
+
+*示意图使用虚构项目。图钉标记置顶项，数字表示文件夹中的会话数。*
+
+## 安装与升级
+
+1. 在桌面版 VS Code 1.110 或更高版本中安装 [OpenAI Codex](https://marketplace.visualstudio.com/items?itemName=openai.chatgpt)，打开可信工作区。扩展宿主需要内置 `node:sqlite`。
+2. 下载 [codex-project-chats-1.0.0.vsix](https://github.com/fading723/codex-project-chats/releases/download/v1.0.0/codex-project-chats-1.0.0.vsix)。在 VS Code 的“扩展”面板中选择 **… → 从 VSIX 安装**，然后选择下载的文件。
+3. 打开 Codex 侧栏，展开 **项目会话**。若看不到，在命令面板运行 `View: Open View`（视图：打开视图），搜索“项目会话”或“Project Chats”。
+
+**从 0.1.0 升级**时直接安装新版 VSIX 即可。项目保留了扩展 ID `fading723.codex-workspace-filter`，无需先卸载。原作者的 `xsjk.codex-workspace-filter` 是单独的扩展，本项目不会安装或撤销它的补丁。
+
+**Remote-SSH、WSL 与开发容器**需要在对应的远程窗口完成安装。请在“扩展”面板的远程主机分组中确认两个扩展均已启用。远程窗口读取该主机的会话索引，本机窗口读取本机索引。
 
 ## 使用
 
-1. 安装桌面版 VS Code 1.110 或更高版本和 [OpenAI Codex](https://marketplace.visualstudio.com/items?itemName=openai.chatgpt)。扩展宿主需要内置 `node:sqlite`。请在可信工作区中使用。
-2. 如果以前安装过原版 `xsjk.codex-workspace-filter`，先全局卸载原版并重新加载窗口。若“最近聊天”仍被过滤，可重新安装官方 Codex 扩展以恢复原文件。本版不会替原版执行恢复操作。
-3. 在 VS Code 扩展面板的 `…` 菜单选择“从 VSIX 安装”，选择本项目生成的文件，打开 Codex 侧栏。视图被隐藏时，运行“视图: 打开视图”并搜索“项目会话”或“Project Chats”。
-
-| 操作 | 效果 |
+| 目标 | 操作 |
 | --- | --- |
-| 展开文件夹 | 会话按各自的工作目录分组。当前工作区的根目录带“当前”标记，首次显示时自动展开。 |
-| 悬停点图钉，或右键选择“置顶” | 置顶的文件夹排在最前，其次是当前工作区和其他最近活跃的文件夹。会话可在所属文件夹内单独置顶。 |
-| 右键已置顶项 | 上移、下移或取消置顶。新置顶项默认排在同级置顶列表开头。 |
-| 单击会话 | 默认在当前窗口的官方 Codex 编辑器打开。右键可选择在 Codex 侧栏打开。 |
-| 点击搜索图标 | 按标题或路径搜索当前视图中的会话，包括折叠文件夹里的记录。 |
-| 点击筛选图标 | 在所有项目和当前工作区之间切换，支持多根工作区。此设置只影响本视图。 |
-| 点击刷新图标 | 立即重读索引。视图可见时也会每 15 秒检查索引是否有变化。 |
+| 固定常用项目 | 悬停后点击图钉，或右键选择 **置顶**。置顶的文件夹排在最前，其次是当前工作区的文件夹，其余按最近活动排序。 |
+| 固定单条会话 | 在会话上点击图钉，让它排在所属文件夹的顶部。右键已置顶的文件夹或会话，可上移、下移或取消置顶。 |
+| 切换查看范围 | 点击筛选图标，在 **只看当前工作区** 与 **显示所有文件夹** 之间切换。多根工作区会保留所有根目录。 |
+| 查找聊天 | 点击搜索图标，按标题或文件夹路径查找当前范围内的会话。折叠的文件夹也会参与搜索。 |
+| 打开会话 | 单击默认在当前窗口的 Codex 编辑器中打开。右键可以选择另一个打开位置。切换会话不会切换 VS Code 工作区，继续操作前请确认工作目录。 |
+| 更新列表 | 点击刷新图标立即重读索引。视图可见时，扩展每 15 秒检查一次索引变化。 |
 
-要让单击直接打开侧栏聊天，请在用户设置中把 `codexProjects.openLocation` 改成 `sidebar`。此模式通过 VS Code 链接打开，可能出现确认提示，多窗口下也可能由其他窗口接收。设为 `editor` 可恢复默认行为。
+## 设置
 
-## 数据和兼容性
+如果希望单击会话时直接在 Codex 侧栏打开，请将以下配置加入 **用户设置** 或对应主机的 **远程设置**。
 
-- 读取当前扩展宿主的 Codex SQLite 索引，按工作目录完整路径分组。子目录独立显示，同名目录会显示父路径。打开另一个项目的会话不会替你切换 VS Code 工作区，继续任务前请确认会话的工作目录。
-- 默认按顺序检查 `CODEX_SQLITE_HOME`、`CODEX_HOME` 和 `~/.codex`，使用第一个已配置目录中的 `state_5.sqlite`。采用自定义 `sqlite_home` 时可在用户或远程设置中填写 `codexProjects.databasePath`，值为索引文件绝对路径。此设置只改变列表来源，请与官方 Codex 使用的环境保持一致。
-- 显示索引中有标题的未归档交互会话。云端专属、未写入索引、子代理或后台任务可能不在列表中。WSL、SSH 和容器使用对应主机的索引，各环境独立。
-- 扩展通过只读连接查询会话 ID、目录、标题、更新时间及分组所需的标记，不读取对话正文或认证文件。标题本身也可能包含敏感内容。目录筛选只控制显示范围。
-- 置顶路径、会话 ID 及顺序存储在 VS Code 扩展的 `globalState`，筛选范围保存在 `workspaceState`。不修改 Codex 数据库，不与桌面版的置顶状态同步。
-- 官方扩展的视图容器、会话链接或索引结构变更可能影响兼容性。遇到问题时仍可使用原来的“最近聊天”。卸载本扩展无需恢复官方文件。
+```json
+{
+  "codexProjects.openLocation": "sidebar"
+}
+```
 
-## 开发和验证
+- `codexProjects.openLocation` 默认为 `editor`。选用 `sidebar` 时，VS Code 可能要求确认打开链接。若多窗口下跳错窗口，可右键选择 **在 Codex 编辑器中打开**。
+- `codexProjects.databasePath` 默认为空。扩展依次取 `CODEX_SQLITE_HOME`、`CODEX_HOME` 和 `~/.codex` 中第一个已设置的目录，读取其中的 `state_5.sqlite`。如果 Codex 使用自定义索引，请填写该文件在扩展宿主上的绝对路径。此设置只控制列表来源，请与官方 Codex 使用的索引保持一致。
 
-本项目使用 CommonJS 和 Node.js 内置模块，无运行时 npm 依赖。使用 Node.js 24 在仓库根目录运行以下命令。
+## 常见问题
+
+**为什么有的会话没显示？** 先切回“显示所有文件夹”并刷新。扩展按完整工作目录分组，子目录单独列出，同名目录会显示父路径。列表只包含索引中有标题、未归档的交互会话。云端专属会话、尚未写入索引的会话和子代理任务不会出现。
+
+**为什么能看到标题，却打不开会话？** 如果 Codex 提示 `already has an active writer`，请等另一窗口或客户端中的任务完成，关闭那里的会话后再试。若多条会话都无法打开，请核对当前主机、索引路径和官方 Codex 扩展版本。
+
+## 数据与隐私
+
+项目会话以只读方式查询会话 ID、工作目录、标题、更新时间及筛选标记。它不会读取聊天正文或认证文件，也不会修改官方扩展文件。打开会话时，由官方 Codex 扩展加载内容。
+
+项目会话与 Codex 桌面版各自保存置顶列表。VS Code 的 `globalState` 保存置顶路径、会话 ID 和排列顺序，`workspaceState` 保存当前工作区的筛选范围。筛选只影响显示。标题和路径可能包含敏感信息，分享屏幕前请检查列表。
+
+## 开发与测试
+
+使用 Node.js 24，在仓库根目录运行以下命令。运行集成测试前，请将 `VSCODE_EXECUTABLE` 设为 VS Code 桌面可执行文件的绝对路径。
 
 ```sh
 npm test
-npx --yes @vscode/vsce@4.1.1 package --no-dependencies --out codex-project-chats-0.1.0.vsix
+npm run test:smoke
+npm run package
 ```
 
-运行 `npm run test:smoke` 前，将环境变量 `VSCODE_EXECUTABLE` 设为 VS Code 桌面可执行文件的绝对路径。该测试会打开隔离的扩展开发窗口，使用临时用户目录、模拟索引和模拟的 Codex 视图及编辑器，验证两个侧栏、置顶、范围切换和会话路由。它不验证真实账号登录和服务端恢复会话的流程。
+向 `main` 推送、创建版本标签或提交拉取请求时，GitHub Actions 会运行单元测试并打包 VSIX。正式安装包请从 [Releases](https://github.com/fading723/codex-project-chats/releases) 下载。
 
-## License
+集成测试使用独立的 VS Code 测试窗口、临时索引和模拟的 Codex 视图与编辑器，覆盖侧栏、置顶、筛选和会话跳转。真实账号登录与历史恢复需在实际使用环境中验证。
 
-MIT. Original project © 2026 xsjk. See [LICENSE](LICENSE).
+## 许可与致谢
+
+本项目源自 [xsjk/codex-workspace-filter](https://github.com/xsjk/codex-workspace-filter)，按 [MIT 许可证](LICENSE) 发布。原项目版权 © 2026 xsjk。
