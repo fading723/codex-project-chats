@@ -16,6 +16,15 @@ Browse Codex conversations across projects in the VS Code sidebar. Pin the folde
 
 **Using Remote-SSH, WSL, or a dev container?** Install from the connected window. In the Extensions view, check that both extensions are enabled under the remote host. A remote window reads that host’s chat index. A local window reads the local index.
 
+### Tested environments
+
+| Environment | VS Code | Official Codex extension (`openai.chatgpt`) |
+| --- | --- | --- |
+| Windows x64, local | `1.151.0` | `26.1209.41427` |
+| Linux x64 over Remote-SSH | `1.151.0` on both client and server | `26.1212.42035` |
+
+Folder grouping, pinning, and opening chats were tested with these combinations. The Codex versions refer to the VS Code extension. The Windows installation was later updated to `26.1218.102019`. Only installation was verified for that version.
+
 ## Use the view
 
 | Goal | Action |
