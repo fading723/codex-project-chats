@@ -1,0 +1,11 @@
+{
+  "Current": "当前",
+  "Open a workspace or choose Show All Folders.": "请打开一个工作区，或选择“显示所有文件夹”。",
+  "Invalid Codex conversation ID.": "会话 ID 无效。",
+  "Open in Codex": "在 Codex 中打开",
+  "Cannot open this chat. Check the Codex extension and refresh the list.": "无法打开会话。请确认官方 Codex 扩展已启用，然后刷新列表。",
+  "No Codex index found. Start a chat or check codexProjects.databasePath.": "没有找到 Codex 索引。请开始一次聊天，或检查 codexProjects.databasePath。",
+  "Cannot read the Codex index. Check the database path and VS Code version, then refresh.": "无法读取 Codex 索引。请检查数据库路径和 VS Code 版本，然后刷新。",
+  "Search by title or folder path": "搜索会话标题或文件夹路径",
+  "No chats in this view.": "当前范围内没有会话。"
+}

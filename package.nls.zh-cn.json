@@ -1,0 +1,19 @@
+{
+  "description": "在 Codex 侧栏按文件夹浏览会话，置顶项目和聊天。",
+  "view": "项目会话",
+  "category": "Codex 项目",
+  "refresh": "刷新",
+  "search": "搜索项目会话",
+  "currentOnly": "只看当前工作区",
+  "all": "显示所有文件夹",
+  "pin": "置顶",
+  "unpin": "取消置顶",
+  "up": "上移",
+  "down": "下移",
+  "openThread": "在 Codex 中打开",
+  "openEditor": "在 Codex 编辑器中打开",
+  "openLocation": "单击会话时的打开位置。选择 sidebar 时，VS Code 可能要求确认打开 Codex 链接。",
+  "openSidebar": "在 Codex 侧栏中打开",
+  "db": "Codex 会话索引文件的绝对路径。留空时读取 CODEX_SQLITE_HOME、CODEX_HOME 或 ~/.codex 下的 state_5.sqlite。",
+  "empty": "暂无会话。在 Codex 中开始聊天后刷新即可。"
+}
